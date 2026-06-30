@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // Served at /informsbom/review — forwards a personal review link
+    // (…/informsbom/review?t=TOKEN) to the live portal's /review?t=TOKEN.
+    (function () {
+      var PORTAL = "https://bom-bwpc-reviews-2026.netlify.app";
+      var t = new URLSearchParams(window.location.search).get("t");
+      window.location.replace(t ? PORTAL + "/review?t=" + encodeURIComponent(t) : PORTAL + "/");
+    })();
+  </script>
+  <style>body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; }</style>
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <p>If you are not redirected automatically, <a id="go" href="https://bom-bwpc-reviews-2026.netlify.app/">click here</a>.</p>
+  <script>
+    (function () {
+      var t = new URLSearchParams(window.location.search).get("t");
+      if (t) document.getElementById("go").href = "https://bom-bwpc-reviews-2026.netlify.app/review?t=" + encodeURIComponent(t);
+    })();
+  </script>
+</body>
+</html>

@@ -3,16 +3,29 @@
 <head>
   <meta charset="utf-8">
   <title>Redirecting…</title>
-  <link rel="canonical" href="https://bomcomp2026.netlify.app/">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://bomcomp2026.netlify.app/">
-  <script>window.location.replace("https://bomcomp2026.netlify.app/");</script>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; }
-  </style>
+  <script>
+    // Redirect to the 2026 reviewer portal. A personal review link carries a
+    // ?t=<token>; forward that to /review on the portal. With no token (e.g.
+    // someone typing bit.ly/informsbom), send them to the portal home / access
+    // page. Routing through this page means the portal's real URL can change
+    // without breaking any link already emailed — only this file needs editing.
+    (function () {
+      var PORTAL = "https://bom-bwpc-reviews-2026.netlify.app";
+      var t = new URLSearchParams(window.location.search).get("t");
+      window.location.replace(t ? PORTAL + "/review?t=" + encodeURIComponent(t) : PORTAL + "/");
+    })();
+  </script>
+  <style>body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; }</style>
 </head>
 <body>
   <h1>Redirecting…</h1>
-  <p>If you are not redirected automatically, <a href="https://bomcomp2026.netlify.app/">click here</a>.</p>
+  <p>If you are not redirected automatically, <a id="go" href="https://bom-bwpc-reviews-2026.netlify.app/">click here</a>.</p>
+  <script>
+    (function () {
+      var t = new URLSearchParams(window.location.search).get("t");
+      if (t) document.getElementById("go").href = "https://bom-bwpc-reviews-2026.netlify.app/review?t=" + encodeURIComponent(t);
+    })();
+  </script>
 </body>
 </html>
